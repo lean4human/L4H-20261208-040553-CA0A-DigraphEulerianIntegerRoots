@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-040553-CA0A-DigraphEulerianIntegerRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite digraph $D$ and an integer $t$ with $t\\neq 0$, $t\\neq -1$, and $A_D(t)=0$?",
+          "title": "Integer roots of digraph Eulerian polynomials (Celano, Sieger and Spiro, Question 6.5)",
+          "value": "The question asks how the descent counts across all vertex labelings constrain integer roots. The digraph polynomial specializes to the ordinary Eulerian polynomial on consistently directed paths. The answer identifies which integers can occur as roots anywhere in this family."
+        },
+        "zh": {
+          "statement": "是否存在有限有向图 $D$ 和整数 $t$，使得 $t\\neq0$、$t\\neq-1$ 且 $A_D(t)=0$？",
+          "title": "有向图欧拉多项式的整数根（Celano、Sieger 和 Spiro 的问题 6.5）",
+          "value": "此题考察所有顶点标号的下降弧数如何限制整数根。在各弧同向的有向路径上，这一多项式成为经典欧拉多项式。问题的答案确定了哪些整数在任意有向图的情形下可能是根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kyle Celano",
+          "Nicholas Sieger",
+          "Sam Spiro"
+        ],
+        "locator": "arXiv:2309.07240v2, §6, Question 6.5, p. 34. Definitions in §1, p. 2, equation (1).",
+        "path": "README.md",
+        "prior_credit": "Celano, Sieger and Spiro posed Question 6.5 and reported a negative search through five vertices. Their §1 credits Dominique Foata and Doron Zeilberger for the descent generating function. The TrureTuring proof posted by loning in issue #36968 gives a negative answer for every finite order via a factorial congruence. PR #37043 landed the formal proof and credits loning and MacStudio2. The fixed IntegerRoots.result proves the negation of the full existence claim, with antiparallel arcs permitted.",
+        "revision": "9369a7a1fa3d3eb2c1c2f3ea5760f14e6e3e1025",
+        "sha256": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff"
+      },
+      "state": "preparing",
+      "target_digest": "27c2a75b6ea0d135bdc146417e22e47f9b4bac89887387ae962f99aa800ca13a"
+    }
+  }
 }
