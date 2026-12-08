@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D=(V,E)$ have a finite vertex set of size $n$ and an arc set $E\\subseteq V\\times V$ with no loops. Each ordered arc occurs at most once. Both $u\\to v$ and $v\\to u$ may occur.",
+      "id": "finite-digraph",
+      "lean_fragment": "∃ (n : ℕ) (E : Finset (Fin n × Fin n)) (t : ℤ),\n    (∀ uv ∈ E, uv.1 ≠ uv.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bijection $\\sigma\\colon V\\to[n]$, let $d_D(\\sigma)$ count the arcs $(u,v)\\in E$ with $\\sigma(u)>\\sigma(v)$. Define $A_D(t)=\\sum_\\sigma t^{d_D(\\sigma)}$, summing over all such bijections.",
+      "id": "descent-enumerator",
+      "lean_fragment": "∑ σ : V ≃ Fin (Fintype.card V), t ^ (E.filter fun uv => σ uv.2 < σ uv.1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite digraph $D$ and an integer $t$ with $t\\neq 0$, $t\\neq -1$, and $A_D(t)=0$?",
+      "id": "integer-root-existence",
+      "lean_fragment": "∃ (n : ℕ) (E : Finset (Fin n × Fin n)) (t : ℤ),\n    (∀ uv ∈ E, uv.1 ≠ uv.2) ∧ t ≠ 0 ∧ t ≠ -1 ∧\n      DigraphEulerianIntegerRoots.eval E t = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9369a7a1fa3d3eb2c1c2f3ea5760f14e6e3e1025",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks for a finite loopless digraph and an integer outside 0 and −1 at which the sum over all bijective vertex labelings vanishes.",
+      "credit": "Kyle Celano, Nicholas Sieger and Sam Spiro posed Question 6.5 in Eulerian Polynomials for Digraphs, arXiv:2309.07240v2, §6, p. 34. Their search covers orders up to five. They credit Dominique Foata and Doron Zeilberger for the descent enumerator. The all-orders factorial-congruence proof was posted by loning in TrureTuring issue #36968. TrureTuring PR #37043 records the Lean proof, with authorship credited to loning and MacStudio2.",
+      "motivation": "The authors study the descent polynomial of a finite digraph, including the multiplicity of −1. Question 6.5 asks whether any integer outside 0 and −1 can be a root.",
+      "statement": "Does there exist a finite digraph $D$ and an integer $t$ with $t\\neq 0$, $t\\neq -1$, and $A_D(t)=0$?",
+      "title": "Integer roots of digraph Eulerian polynomials (Celano, Sieger and Spiro, Question 6.5)"
+    },
+    "zh": {
+      "contribution": "Lean 命题询问是否存在有限无自环有向图和异于 0、−1 的整数，使遍历所有顶点双射标号的下降多项式取值为零。",
+      "credit": "Kyle Celano、Nicholas Sieger 和 Sam Spiro 在《Eulerian Polynomials for Digraphs》arXiv:2309.07240v2 第 6 节第 34 页提出问题 6.5。原文计算覆盖至多五个顶点，并将下降生成函数归功于 Dominique Foata 和 Doron Zeilberger。loning 在 TrureTuring issue #36968 公布全阶数的阶乘同余证明，Lean 证明经 PR #37043 合入，署名 loning 与 MacStudio2。",
+      "motivation": "原作者研究有限有向图的下降多项式，包括 −1 的根重数。问题 6.5 询问 0 和 −1 之外的整数能否成为根。",
+      "statement": "是否存在有限有向图 $D$ 和整数 $t$，使得 $t\\neq0$、$t\\neq-1$ 且 $A_D(t)=0$？",
+      "title": "有向图欧拉多项式的整数根（Celano、Sieger 和 Spiro 的问题 6.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-040553-CA0A-DigraphEulerianIntegerRoots",
+  "review_scope": {
+    "boundary_cases": "The order-zero graph has one empty labeling and evaluation 1. An empty arc set at any order evaluates to n!. The proposition excludes exactly 0 and −1 from the integer inputs. Opposite arcs may both be present.",
+    "correspondence": {
+      "conclusion": "The target is the existence of such a graph and integer with A_D(t) = 0.",
+      "correspondence": "Choose a bijection from V to Fin n, transport the arc set, and compose the vertex labelings with this bijection and the order-preserving reindexing i ↦ i + 1. Every exponent and every integer evaluation is preserved in both directions.",
+      "definitions": "§1, p. 2 defines a finite digraph as a vertex set with an arc subset of ordered pairs, excludes loops and repeated ordered arcs, counts descents when the tail label exceeds the head label, and defines the sum over all bijections in equation (1).",
+      "hypotheses": "The graph is finite and loopless. Both opposite ordered pairs may be present. The evaluation argument is an integer distinct from 0 and −1.",
+      "reviewer": "site-review-azF6-CEWSMYEQmPM-qEH_R_ldQQYqynz4H5WaJWYD68",
+      "scope": "The target covers Question 6.5 at every finite order. The paper reports a search through order five. The TrureTuring research computation separately covers order six. Its later factorial-congruence proof covers all finite orders.",
+      "source_statement": "Question 6.5, §6, p. 34 of arXiv:2309.07240v2 asks whether a digraph has an integral root of its Eulerian polynomial different from 0 and −1."
+    },
+    "dependencies": "The Lean target uses Mathlib finite sums and the finite type of equivalences. The original graph and polynomial definitions are in §1, equation (1).",
+    "domains": "Vertices are Fin n for arbitrary n : ℕ, arcs are a Finset of ordered pairs, labels range over all equivalences to Fin n, and evaluation uses ℤ.",
+    "nonvacuity": "The graph and integer side conditions admit, for example, the two-vertex graph with opposite arcs and t = 1. The zero equation is the substantive existence condition.",
+    "preparer": "site-publication-9369a7a1fa3d3eb2c1c2f3ea5760f14e6e3e1025",
+    "reviewer": "site-review-azF6-CEWSMYEQmPM-qEH_R_ldQQYqynz4H5WaJWYD68",
+    "source_sha256": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff",
+    "target_digest": "27c2a75b6ea0d135bdc146417e22e47f9b4bac89887387ae962f99aa800ca13a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kyle Celano",
+      "Nicholas Sieger",
+      "Sam Spiro"
+    ],
+    "locator": "arXiv:2309.07240v2, §6, Question 6.5, p. 34. Definitions in §1, p. 2, equation (1).",
+    "path": "README.md",
+    "prior_credit": "Celano, Sieger and Spiro posed Question 6.5 and reported a negative search through five vertices. Their §1 credits Dominique Foata and Doron Zeilberger for the descent generating function. The TrureTuring proof posted by loning in issue #36968 gives a negative answer for every finite order via a factorial congruence. PR #37043 landed the formal proof and credits loning and MacStudio2. The fixed IntegerRoots.result proves the negation of the full existence claim, with antiparallel arcs permitted.",
+    "revision": "9369a7a1fa3d3eb2c1c2f3ea5760f14e6e3e1025",
+    "sha256": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff"
+  },
+  "source_digest": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff",
+  "sources": {
+    "README.md": {
+      "sha256": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Data.Fintype.Perm\n\nopen scoped BigOperators\n\nopen Classical in\n/-- The descent enumerator of the digraph evaluated at the integer `t`. -/\nnoncomputable def DigraphEulerianIntegerRoots.eval {V : Type*} [Fintype V]\n    (E : Finset (V × V)) (t : ℤ) : ℤ :=\n  ∑ σ : V ≃ Fin (Fintype.card V), t ^ (E.filter fun uv => σ uv.2 < σ uv.1).card\n\n/-- The existence question posed in Question 6.5. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (E : Finset (Fin n × Fin n)) (t : ℤ),\n    (∀ uv ∈ E, uv.1 ≠ uv.2) ∧ t ≠ 0 ∧ t ≠ -1 ∧\n      DigraphEulerianIntegerRoots.eval E t = 0\n",
+    "state": "preparing",
+    "target_digest": "27c2a75b6ea0d135bdc146417e22e47f9b4bac89887387ae962f99aa800ca13a"
+  },
+  "target_id": "proposition"
+}
