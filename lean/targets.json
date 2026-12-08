@@ -24,6 +24,30 @@
           "value": "此题考察所有顶点标号的下降弧数如何限制整数根。在各弧同向的有向路径上，这一多项式成为经典欧拉多项式。问题的答案确定了哪些整数在任意有向图的情形下可能是根。"
         }
       },
+      "review": {
+        "boundary_cases": "The order-zero graph has one empty labeling and evaluation 1. An empty arc set at any order evaluates to n!. The proposition excludes exactly 0 and −1 from the integer inputs. Opposite arcs may both be present.",
+        "correspondence": {
+          "conclusion": "The target is the existence of such a graph and integer with A_D(t) = 0.",
+          "correspondence": "Choose a bijection from V to Fin n, transport the arc set, and compose the vertex labelings with this bijection and the order-preserving reindexing i ↦ i + 1. Every exponent and every integer evaluation is preserved in both directions.",
+          "definitions": "§1, p. 2 defines a finite digraph as a vertex set with an arc subset of ordered pairs, excludes loops and repeated ordered arcs, counts descents when the tail label exceeds the head label, and defines the sum over all bijections in equation (1).",
+          "hypotheses": "The graph is finite and loopless. Both opposite ordered pairs may be present. The evaluation argument is an integer distinct from 0 and −1.",
+          "reviewer": "site-review-azF6-CEWSMYEQmPM-qEH_R_ldQQYqynz4H5WaJWYD68",
+          "scope": "The target covers Question 6.5 at every finite order. The paper reports a search through order five. The TrureTuring research computation separately covers order six. Its later factorial-congruence proof covers all finite orders.",
+          "source_statement": "Question 6.5, §6, p. 34 of arXiv:2309.07240v2 asks whether a digraph has an integral root of its Eulerian polynomial different from 0 and −1."
+        },
+        "dependencies": "The Lean target uses Mathlib finite sums and the finite type of equivalences. The original graph and polynomial definitions are in §1, equation (1).",
+        "domains": "Vertices are Fin n for arbitrary n : ℕ, arcs are a Finset of ordered pairs, labels range over all equivalences to Fin n, and evaluation uses ℤ.",
+        "evidence": {
+          "audit_sha256": "969b5dfcfd8b8abd35237d0d517624eb756b619fd9c34ab7b5efc6731cf1fda4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0704529ac0890fbe88d9498be40a2a4419fa9d91d62981d0a78270a5625c3b22"
+        },
+        "nonvacuity": "The graph and integer side conditions admit, for example, the two-vertex graph with opposite arcs and t = 1. The zero equation is the substantive existence condition.",
+        "preparer": "site-publication-9369a7a1fa3d3eb2c1c2f3ea5760f14e6e3e1025",
+        "reviewer": "site-review-azF6-CEWSMYEQmPM-qEH_R_ldQQYqynz4H5WaJWYD68",
+        "source_sha256": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff",
+        "target_digest": "27c2a75b6ea0d135bdc146417e22e47f9b4bac89887387ae962f99aa800ca13a"
+      },
       "source": {
         "authors": [
           "Kyle Celano",
@@ -36,7 +60,7 @@
         "revision": "9369a7a1fa3d3eb2c1c2f3ea5760f14e6e3e1025",
         "sha256": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27c2a75b6ea0d135bdc146417e22e47f9b4bac89887387ae962f99aa800ca13a"
     }
   }
