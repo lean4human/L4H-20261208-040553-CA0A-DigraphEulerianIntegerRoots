@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex and arc sets are admitted. Disconnected graphs and opposite arcs are allowed.",
+      "clause": "finite-digraph",
+      "conclusion": "Graphs of any finite order can supply the graph part of the witness.",
+      "definitions": "An arc is an ordered pair. Finset records each pair once and can contain both (u,v) and (v,u).",
+      "dependencies": "Only the finite vertex set and ordered-pair arc convention of §1 enter this clause.",
+      "hypotheses": "The finite vertex domain and loop exclusion reproduce the graph convention in §1.",
+      "nonvacuity": "Empty arc sets and opposite-arc pairs both give valid finite digraphs.",
+      "quantifiers": "The order n and the arc set are existentially quantified. Every member of E satisfies the loop exclusion.",
+      "scope_and_credit": "This is the graph class used by Celano, Sieger and Spiro, including graphs that are not orientations of simple graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the empty labeling contributes 1. An opposite-arc pair contributes one to the descent count for every labeling.",
+      "clause": "descent-enumerator",
+      "conclusion": "The sum equals the evaluation of equation (1) after reindexing the labels.",
+      "definitions": "A descent means the head label is smaller than the tail label. The exponent is the cardinality of that filtered arc set.",
+      "dependencies": "Mathlib supplies the finite type of equivalences and the sum. The graph and descent conventions are those of §1.",
+      "hypotheses": "The summand is the given integer t raised to its nonnegative descent count.",
+      "nonvacuity": "Every finite vertex type has a labeling, including the empty type.",
+      "quantifiers": "The finite sum ranges over every bijection from V to Fin (Fintype.card V). The filter counts every ordered arc satisfying the comparison.",
+      "scope_and_credit": "The descent enumerator is attributed by the paper to Foata and Zeilberger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph order has no upper bound, and all allowed positive and negative integers are in scope.",
+      "clause": "integer-root-existence",
+      "conclusion": "The positive existence proposition is frozen. A negative answer proves its negation.",
+      "definitions": "A root means the integer evaluation of the polynomial from equation (1) is zero.",
+      "dependencies": "This clause uses the descent sum and the graph domain already compared to §1.",
+      "hypotheses": "The domain is ℤ, with exactly two exclusions t ≠ 0 and t ≠ −1, and the arcs are loopless.",
+      "nonvacuity": "For instance n = 1, E empty and t = 1 satisfy the domain restrictions, leaving the zero equation as an additional requirement.",
+      "quantifiers": "The vertex count, arc set and integer are existentially quantified jointly.",
+      "scope_and_credit": "The original paper reports only the search through five vertices. The later public proof by loning and the Lean result cover the whole existence claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0704529ac0890fbe88d9498be40a2a4419fa9d91d62981d0a78270a5625c3b22",
+  "repository": "lean4human/L4H-20261208-040553-CA0A-DigraphEulerianIntegerRoots",
+  "reviewer_operation": "site-review-azF6-CEWSMYEQmPM-qEH_R_ldQQYqynz4H5WaJWYD68",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the entire existence question in Question 6.5 and its two local dependencies, the §1 graph convention and the descent polynomial of equation (1). Transport to Fin n and order-preserving reindexing establish equivalence with the original domain. The frozen English manuscript and the Chinese translation of the same published revision express the same clauses. The five-vertex calculation and the later six-vertex computation have separate finite scopes. The independently compiled disproof uses the all-orders TrureTuring theorem.",
+  "source_digest": "843262f5ecd572898dd8f572b16b3879cad51c239de4c9453bd93bfd2d68c3ff",
+  "target_id": "proposition"
+}
